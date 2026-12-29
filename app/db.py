@@ -34,6 +34,13 @@ def init_db():
         );
         ALTER TABLE call_logs ADD COLUMN IF NOT EXISTS landmark TEXT;
 
+        CREATE TABLE IF NOT EXISTS customers (
+            id SERIAL PRIMARY KEY,
+            name TEXT UNIQUE,
+            area TEXT,
+            do_not_call BOOLEAN DEFAULT FALSE
+        );
+
         CREATE TABLE IF NOT EXISTS technicians (
             id INT PRIMARY KEY,
             name TEXT,
@@ -73,6 +80,9 @@ def init_db():
             source TEXT,
             created_at TIMESTAMP DEFAULT NOW()
         );
+
+        CREATE UNIQUE INDEX IF NOT EXISTS no_double_booking_schedule
+        ON final_schedule (technician_id, slot);
     """)
     conn.commit()
     cur.close()
@@ -82,6 +92,10 @@ def init_db():
 def seed_data():
     conn = get_pg()
     cur = conn.cursor()
+    for person in VISITS + WAITING_LIST:
+        cur.execute(
+            "INSERT INTO customers (name, area) VALUES (%s,%s) ON CONFLICT (name) DO NOTHING",
+            (person["customer"], person["area"]))
     for t in TECHNICIANS:
         cur.execute(
             "INSERT INTO technicians VALUES (%s,%s,%s) ON CONFLICT (id) DO NOTHING",
@@ -99,7 +113,7 @@ def seed_data():
     conn.commit()
     cur.close()
     conn.close()
-    print("Seeded 3 technicians, 10 visits, 4 waiting list")
+    print("Seeded customers, 3 technicians, 10 visits, 4 waiting list")
 
 def save_result(result):
     details = result.get("details") or {}

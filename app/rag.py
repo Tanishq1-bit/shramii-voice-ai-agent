@@ -56,9 +56,9 @@ def build_faq_store():
     store = Chroma.from_documents(
         documents=docs,
         embedding=embeddings,
+        ids=[f"faq-{i}" for i in range(len(docs))],
         persist_directory=str(CHROMA_PATH)
     )
-
     return store
 
 def answer_question(store, question, threshold=0.8):

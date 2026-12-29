@@ -8,3 +8,4 @@ psycopg2-binary
 pymongo
 python-dotenv
 pydantic
+langsmith

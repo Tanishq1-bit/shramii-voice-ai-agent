@@ -10,3 +10,9 @@ Q: What is the AC service price?
 A: AC general service starts at 599 rupees.
 Q: Washing machine repair?
 A: Washing machine inspection is 299 rupees, parts are charged extra.
+Q: How do I reschedule my visit?
+A: Press 3 during the call and tell us your preferred time slot.
+Q: How do I cancel my visit?
+A: Press 2 during the call and your visit will be cancelled.
+Q: How do I stop these calls?
+A: Press 4 during the call and we will not call you again.

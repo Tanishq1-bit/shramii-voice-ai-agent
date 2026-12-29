@@ -5,7 +5,7 @@ class ExtractedDetails(BaseModel):
 
     preferred_slot: Optional[str] = Field(
         None,
-        description="Preferred repair time slot, such as 2-4 PM"
+        description="Preferred slot, exactly one of: 9-11 AM, 11 AM-1 PM, 2-4 PM, 4-6 PM. Null if vague or not mentioned."
     )
 
     issue: Optional[str] = Field(

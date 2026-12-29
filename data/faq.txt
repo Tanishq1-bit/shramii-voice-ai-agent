@@ -1,0 +1,12 @@
+Q: What is the visit charge?
+A: The inspection charge is 299 rupees, adjusted in the final repair bill.
+Q: When will the technician come?
+A: Between 9 AM and 7 PM, in the slot you selected.
+Q: Is there a warranty?
+A: Repairs come with a 30-day service warranty.
+Q: How do I pay?
+A: UPI, card or cash, after the work is done.
+Q: What is the AC service price?
+A: AC general service starts at 599 rupees.
+Q: Washing machine repair?
+A: Washing machine inspection is 299 rupees, parts are charged extra.

@@ -1,0 +1,10 @@
+langgraph
+langchain-core
+langchain-groq
+langchain-chroma
+chromadb
+fastembed
+psycopg2-binary
+pymongo
+python-dotenv
+pydantic
